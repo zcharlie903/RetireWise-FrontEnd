@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import NumberInput from './components/NumberInput.jsx'
 import { postCalculate } from './services/api.js'
 
+
 export default function App() {
   const [form, setForm] = useState({
     currentAge: 30,
@@ -85,7 +86,7 @@ export default function App() {
       {result && (
         <div style={{ marginTop: 20, background: '#fff', padding: 20, borderRadius: 12, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
           <h2 style={{ fontSize: 22, marginBottom: 10 }}>Results</h2>
-          {result.retireAge is not None ? (
+          {result.retireAge !== null ? (
             <ul>
               <li><strong>Retirement Age:</strong> {result.retireAge}</li>
               <li><strong>Projected Savings:</strong> ${result.finalSavings}</li>
@@ -99,3 +100,5 @@ export default function App() {
     </div>
   )
 }
+
+
